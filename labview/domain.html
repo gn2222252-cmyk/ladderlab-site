@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta name="ll-version" content="547923f806">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>領域難點：上位機、量測與自動化測試 | LadderLab</title>
+<meta name="description" content="用 LabVIEW 做上位機、量測與自動化測試這個領域：有經驗的人一直在問的七個問題、社群共識、吵最凶的三個爭議和各自最硬的理由，以及十個難點題，先寫預測再看答案要點。">
+<link rel="stylesheet" href="../style.css?v=fe0ae63584">
+<link rel="stylesheet" href="lab.css?v=89a89d8063">
+<style>
+  .dm-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 8px 0 14px; font-size: 13px; }
+  .dm-chain span.b { border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; background: var(--card); }
+  .dm-chain span.a { color: var(--mute); }
+  .dm-skel { list-style: none; padding: 0; margin: 0 0 18px; counter-reset: s; }
+  .dm-skel li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+  .dm-skel li::before { content: counter(s); font-weight: 700; font-size: 18px; color: var(--on); }
+  .dm-skel b { font-size: 15px; }
+  .dm-skel .go { font-size: 13px; }
+  table.dm-t { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0 16px; }
+  table.dm-t th, table.dm-t td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; line-height: 1.6; }
+  table.dm-t th { background: var(--card); }
+  .dm-tw { overflow-x: auto; }
+  .dm-card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 12px 0 16px; background: var(--card); }
+  .dm-card h3 { margin: 0 0 6px; font-size: 17px; }
+  .dm-card p { margin: 6px 0; font-size: 14px; line-height: 1.7; }
+  .dm-card .q { font-size: 15px; line-height: 1.7; }
+  .dm-card textarea { width: 100%; box-sizing: border-box; min-height: 70px; font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg, #fff); color: inherit; }
+  .dm-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--mute); margin-top: 6px; }
+  .dm-btn { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: inherit; cursor: pointer; }
+  .dm-btn.pri { background: var(--on); color: var(--card); border-color: var(--on); }
+  .dm-ans { display: none; margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--on); background: rgba(127,127,127,.06); }
+  .dm-ans.show { display: block; }
+  .chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; margin-right: 6px; }
+  .cv-完整 { color: #1e7b34; } .cv-部分, .cv-零散 { color: #b9770e; } .cv-缺 { color: #b03a2e; }
+  .me-懂了 { color: #1e7b34; } .me-還沒懂 { color: #b03a2e; }
+  .dm-links { font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .dm-src { font-size: 12px; color: var(--mute); }
+  .dm-src a { color: inherit; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">LadderLab <span>梯圖實驗室</span></a>
+  <nav class="topnav"><a href="../path.html">課程</a><a href="index.html">LabVIEW 課程</a><a href="weak.html">不熟專區</a><a href="domain.html" class="here">領域難點</a></nav>
+</header>
+<main class="lab-main">
+  <p class="crumb"><a href="index.html">LabVIEW 上位機課程</a> · 領域難點</p>
+  <h1>領域難點：上位機、量測與自動化測試</h1>
+  <p class="why">學一個領域，先摸骨架，再找共識和爭議，最後用幾題「真的懂才答得出來」的題目找出自己沒搞懂的地方。這一頁照這三步整理用 LabVIEW 做上位機、量測和自動化測試這一行。題目要先寫下你的預測和<b>原因</b>，再看答案要點。<span id="upd"></span></p>
+
+  <h2>一、骨架：有經驗的人一直在問的七個問題</h2>
+  <p class="why">一套上位機／測試系統，從被測物到產線系統是一條鏈：</p>
+  <div class="dm-chain" id="chain"></div>
+  <ol class="dm-skel" id="skel"></ol>
+
+  <h2>二、共識：社群大多同意的做法</h2>
+  <div class="dm-tw"><table class="dm-t" id="cons"></table></div>
+
+  <h2>三、爭議：吵最凶的三個，和各自最硬的理由</h2>
+  <div id="debates"></div>
+
+  <h2 id="hard-h">四、十個難點：先寫預測和原因，再看答案</h2>
+  <p class="why" id="hardsum"></p>
+  <div id="hard"></div>
+
+  <p class="why">出處和完整整理在專案的 docs/domain_hard_points.md。社群討論多半是 2021～2023 年的；LabVIEW 授權和前途的最新情況要再查。答題紀錄只存在這個瀏覽器；某一題答不出來，也可以把你的想法傳給 Claude 一起看，或記進<a href="weak.html">不熟專區</a>。</p>
+</main>
+<footer><p><a href="../privacy.html">隱私權政策與使用條款</a>　LabVIEW、TestStand 為 NI（National Instruments）之商標。本站為獨立開發，與 NI 無關。</p></footer>
+<script src="domain-data.js?v=d96cda5be5"></script>
+<script src="domain.js?v=ebbcda723b"></script>
+<script>
+(function () {
+  if (location.protocol === "file:") return;
+  function check() {
+    fetch("../version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.version || d.version === "547923f806" || document.getElementById("ll-newver")) return;
+      var bar = document.createElement("div");
+      bar.id = "ll-newver";
+      bar.className = "newver";
+      bar.innerHTML = "網站已經更新，你看到的是舊版。<button type=\"button\">載入新版</button>";
+      bar.querySelector("button").onclick = function () {
+        fetch(location.href, { cache: "reload" }).catch(function () { return null; }).then(function () { location.reload(); });
+      };
+      document.body.appendChild(bar);
+    }).catch(function () { return null; });
+  }
+  setTimeout(check, 1500);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+})();
+</script>
+</body>
+</html>
